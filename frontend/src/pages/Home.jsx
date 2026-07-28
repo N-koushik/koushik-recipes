@@ -38,7 +38,7 @@ const Home = ({ favorites = [], onToggleFavorite }) => {
       setLoading(true);
       setError(null);
 
-      const response = await axios.get('/api/recipes', {
+      const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/recipes`, {
         params: {
           name: searchTerm || undefined,
           category: selectedCategory !== 'All' ? selectedCategory : undefined,

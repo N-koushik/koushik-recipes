@@ -18,7 +18,9 @@ const RecipeDetails = ({ favorites = [], onToggleFavorite }) => {
       try {
         setLoading(true);
         setError(null);
-        const res = await axios.get(`/api/recipes/${id}`);
+      const res = await axios.get(
+  `${import.meta.env.VITE_API_URL}/api/recipes/${id}`
+);
         setRecipe(res.data);
       } catch (err) {
         console.error('Error fetching recipe details:', err);

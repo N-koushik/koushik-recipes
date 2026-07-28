@@ -37,7 +37,9 @@ const Admin = () => {
   const handleDeleteConfirm = async () => {
     if (!deleteId) return;
     try {
-      await axios.delete(`/api/recipes/${deleteId}`);
+      await axios.delete(
+  `${import.meta.env.VITE_API_URL}/api/recipes/${id}`
+);
       setSuccessMsg('Recipe deleted successfully');
       setRecipes((prev) => prev.filter((r) => r._id !== deleteId));
       setDeleteId(null);

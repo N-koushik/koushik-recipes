@@ -37,7 +37,7 @@ const EditRecipe = () => {
     const fetchRecipe = async () => {
       try {
         setLoading(true);
-        const res = await axios.get(`/api/recipes/${id}`);
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/recipes/${id}`);
         const recipe = res.data;
 
         setFormData({
@@ -151,7 +151,7 @@ const EditRecipe = () => {
         steps: cleanSteps
       };
 
-      await axios.put(`/api/recipes/${id}`, updatedRecipe);
+      await axios.put(`${import.meta.env.VITE_API_URL}/api/recipes/${id}`, updatedRecipe);
       navigate('/admin');
     } catch (err) {
       console.error('Error updating recipe:', err);

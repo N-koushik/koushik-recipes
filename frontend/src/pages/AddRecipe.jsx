@@ -117,7 +117,7 @@ const AddRecipe = () => {
         steps: cleanSteps
       };
 
-      await axios.post('/api/recipes', newRecipe);
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/recipes`, newRecipe);
       navigate('/');
     } catch (err) {
       console.error('Error adding recipe:', err);
